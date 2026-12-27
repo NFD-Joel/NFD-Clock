@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Was nur für dieses Handy gilt, hier ausschließen. -->
+<!-- Die Sicherung durch Android darf alles mitnehmen, nur nicht, was gerade klingelt oder schlummert. -->
 <data-extraction-rules>
-    <cloud-backup />
-    <device-transfer />
+    <cloud-backup><exclude domain="device_sharedpref" path="state.xml" /></cloud-backup>
+    <device-transfer><exclude domain="device_sharedpref" path="state.xml" /></device-transfer>
 </data-extraction-rules>

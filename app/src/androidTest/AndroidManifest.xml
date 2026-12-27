@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spielt im Test NFD Calendar, mit derselben Schnittstelle. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="com.xaytag.calendar.permission.FREE_DAYS" android:label="see your free days" android:protectionLevel="dangerous" />
+    <application>
+        <provider android:name="com.xaytag.app.FakeCalendar" android:authorities="com.xaytag.calendar.days" android:exported="true" android:readPermission="com.xaytag.calendar.permission.FREE_DAYS" />
+    </application>
+</manifest>

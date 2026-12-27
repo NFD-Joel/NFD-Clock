@@ -1,25 +1,23 @@
-# App-Vorlage
+# NFD Clock
 
-Grundgerüst der NFD-Apps: läuft auf GrapheneOS, wird von GitHub gebaut und über Obtainium aktualisiert.
-Kotlin und Jetpack Compose, ab Android 11, keine Google-Dienste.
+Wecker, Timer, Stoppuhr und Weltuhr für Android, auch ohne Google (GrapheneOS). **Stand:** 0.1, frühe Version.
 
-**Wie eine NFD-App aussieht und funktioniert, steht in [NFD-APPS.md](NFD-APPS.md).**
+- Wecker mit Wochentagen oder für einen Tag, Name, Farbe, eigenen Klängen, langsam lauter, Schlummern
+- Geht durch Wischen aus, auf Wunsch erst nach ein paar Rechenaufgaben
+- Klingelt auch nach einem Neustart, noch bevor das Handy entsperrt ist
+- Setzt an Feiertagen von selbst aus, mit NFD Calendar auch in den Ferien. Einmal auslassen geht mit einem Tipp
+- Warnt am Abend, wenn morgen früh ein Termin im Kalender steht und kein Wecker gestellt ist
+- Mehrere Timer zugleich, mit Namen
+- Stoppuhr mit Runden, Weltuhr mit Zeitunterschied
+- Widget mit Uhrzeit und den nächsten Weckern
+- Sicherung in einen Ordner, als lesbare Datei
 
-## Neue App anlegen
+Kein Internet, keine Google-Dienste. Aus NFD Calendar liest die App nur, welche Tage frei sind und wann der erste Termin beginnt, und nur, wenn man es erlaubt.
 
-1. Oben auf **Use this template > Create a new repository**, Sichtbarkeit **Public**.
-2. Unter **Settings > Secrets and variables > Actions** das Secret `KEYSTORE_PASSWORD` anlegen: zufällig, mindestens
-   32 Zeichen. Auch im Passwort-Manager speichern, ohne es gibt es später keine Updates mehr.
-3. In `app.properties` Name und ID eintragen und auf `main` pushen.
-4. Unter **Actions > Signaturschlüssel erzeugen** auf **Run workflow**. Danach baut GitHub das erste Release.
+## Installieren
 
-Jeder Push auf `main` ergibt ein neues Release. `dev` wird gebaut und im Emulator getestet.
-Diese README danach durch eine eigene ersetzen und `NFD-APPS.md` in der neuen App löschen, sie wird nur hier gepflegt.
+In [Obtainium](https://github.com/ImranR98/Obtainium) die Adresse dieses Repos eintragen: `https://github.com/NFD-Joel/NFD-Clock`
 
-## Installieren (Text für die README der App)
+## Für Entwickler
 
-In [Obtainium](https://github.com/ImranR98/Obtainium) "Add App" wählen und die Adresse des Repos eintragen:
-
-```
-https://github.com/NFD-Joel/MeineApp
-```
+Aufbau und Gestaltung stehen im [Profil der NFD-Apps](https://github.com/NFD-Joel/app-template/blob/main/NFD-APPS.md). Entwickelt wird auf `dev`, jeder Push auf `main` ist ein Release. Die eigenen Klänge erzeugt `scripts/tones.py`.

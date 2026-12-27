@@ -1,0 +1,4 @@
+<resources>
+    <string name="widget_clock">Clock</string>
+    <string name="widget_clock_text">The time and your next alarms</string>
+</resources>
