@@ -286,5 +286,37 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_clock" />
         </receiver>
+
+        <!-- Kacheln für die Schnelleinstellungen -->
+        <service
+            android:name="com.xaytag.app.data.TimerTile"
+            android:exported="true"
+            android:icon="@drawable/timer"
+            android:label="New timer"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.xaytag.app.data.AlarmTile"
+            android:exported="true"
+            android:icon="@drawable/alarm"
+            android:label="New alarm"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.xaytag.app.data.WatchTile"
+            android:exported="true"
+            android:icon="@drawable/stopwatch"
+            android:label="Stopwatch"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

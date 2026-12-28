@@ -1,6 +1,6 @@
 # NFD Clock
 
-Wecker, Timer, Stoppuhr und Weltuhr für Android, auch ohne Google (GrapheneOS). **Stand:** 0.1, frühe Version.
+Wecker, Timer, Stoppuhr und Weltuhr für Android, auch ohne Google (GrapheneOS). **Stand:** 0.2, frühe Version.
 
 - Wecker mit Wochentagen oder für einen Tag, Name, Farbe, eigenen Klängen, langsam lauter, Schlummern
 - Geht durch Wischen aus, auf Wunsch erst nach ein paar Rechenaufgaben
