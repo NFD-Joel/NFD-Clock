@@ -27,7 +27,7 @@ class KlausDoor : Door() {
             val s = i.getIntExtra(AlarmClock.EXTRA_LENGTH, 0); if (s !in 1..99 * 3600) return null
             val t = Timer(newId(), i.getStringExtra(AlarmClock.EXTRA_MESSAGE).orEmpty().trim().take(100), s * 1000L).start(System.currentTimeMillis())
             store.time(t); store.flush()
-            return Done("timer:${t.id}", "Timer ${lengthText(t.total)}", (if (t.name.isEmpty()) "" else t.name + ", ") + "rings at ${clock(app, local(t.end!!).toLocalTime())}", "timer:${t.id}")
+            return Done("timer:${t.id}", "Timer ${lengthText(t.total)}", (if (t.name.isEmpty()) "" else t.name + ". ") + "Rings at ${clock(app, local(t.end!!).toLocalTime())}", "timer:${t.id}")
         }
         if (i.action != AlarmClock.ACTION_SET_ALARM) return null
         val a = (alarmFrom(i, store.settings) ?: return null).ready(now)
