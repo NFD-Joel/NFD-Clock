@@ -9,6 +9,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.xaytag.app.AppActivity
 import com.xaytag.app.R
+import com.xaytag.app.ring.Engine
 
 /** Eine Kachel in Androids Schnelleinstellungen. Sie öffnet nur die App an der richtigen Stelle, ist das Handy gesperrt, erst nach dem Entsperren. */
 abstract class AppTile(private val action: String) : TileService() {
