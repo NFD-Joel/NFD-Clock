@@ -17,6 +17,7 @@
     <uses-permission android:name="com.xaytag.calendar.permission.FREE_DAYS" />
 
     <queries>
+        <package android:name="com.xaytag.voice" />
         <provider android:authorities="com.xaytag.calendar.days" />
     </queries>
 
@@ -318,5 +319,11 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Klaus trägt hier direkt ein. Wer hereindarf, prüft data/Door.kt. -->
+        <provider
+            android:name="com.xaytag.app.data.KlausDoor"
+            android:authorities="com.xaytag.clock.klaus"
+            android:exported="true" />
     </application>
 </manifest>
