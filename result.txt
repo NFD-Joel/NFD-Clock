@@ -1,0 +1,11 @@
+
+com.xaytag.app.DeviceTest:...........
+com.xaytag.app.RebootSeed:
+com.xaytag.app.RebootSeed:
+com.xaytag.app.TilesTest:.
+
+Time: 225.161
+
+OK (14 tests)
+
+

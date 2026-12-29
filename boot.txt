@@ -1,0 +1,5 @@
+BOOT     State: RUNNING_LOCKED
+BOOT   Started users state: [0=RUNNING_LOCKED]
+BOOT --------- beginning of main
+BOOT 12-29 00:15:00.282  1296  1296 I NFD     : klingelt Wecker
+BOOT   AudioPlaybackConfiguration piid:87 deviceId:2 type:android.media.MediaPlayer u/pid:10148/1296 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:65 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}
