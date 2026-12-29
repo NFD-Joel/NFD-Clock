@@ -116,6 +116,21 @@ class DeviceTest {
         }
     }
 
+    private fun door(action: String?, extras: android.os.Bundle, method: String = "add") = context.contentResolver.call(android.net.Uri.parse("content://${context.packageName}.klaus"), method, action, extras)!!
+    private fun undoKlaus(r: android.os.Bundle) = door(null, android.os.Bundle().apply { putString("undo", r.getString("undo")) }, "undo")
+    private fun showKlaus(r: android.os.Bundle) = context.startActivity(Intent("com.xaytag.app.SHOW", android.net.Uri.fromParts("klaus", r.getString("id"), null)).setClassName(context.packageName, "com.xaytag.app.AppActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    /** Jede andere App wird abgewiesen, hier die Shell. */
+    private fun stranger(action: String): String = inst.uiAutomation.executeShellCommandRwe("content call --uri content://${context.packageName}.klaus --method add --arg $action --extra title:s:Fremd").let { p -> p[1].close(); android.os.ParcelFileDescriptor.AutoCloseInputStream(p[0]).use { it.readBytes() }; android.os.ParcelFileDescriptor.AutoCloseInputStream(p[2]).use { String(it.readBytes()) } }
+    @Test fun klausEntersDirectly() {
+        assertTrue("SecurityException" in stranger("android.intent.action.SET_ALARM")); val a0 = main { app.store.data.alarms.size }
+        fun b(vararg p: Pair<String, Any>) = android.os.Bundle().apply { p.forEach { (k, v) -> if (v is Int) putInt(k, v) else if (v is Long) putLong(k, v) else putString(k, v as String) } }
+        val t = door(android.provider.AlarmClock.ACTION_SET_TIMER, b("android.intent.extra.alarm.LENGTH" to 600)); assertTrue(main { app.store.data.timers.any { it.running && it.total == 600_000L } }); assertTrue(t.getString("title")!!.startsWith("Timer 10")); showKlaus(t); shot("60-klaus-timer"); undoKlaus(t); assertTrue(main { app.store.data.timers.none { "timer:${it.id}" == t.getString("id") } })
+        val day = java.time.LocalDate.now().plusDays(3)
+        val a = door(android.provider.AlarmClock.ACTION_SET_ALARM, b("android.intent.extra.alarm.HOUR" to 6, "android.intent.extra.alarm.MINUTES" to 30, "com.xaytag.DATE" to day.toEpochDay())); val n = main { app.store.data.alarms.first { "alarm:${it.id}" == a.getString("id") } }
+        assertEquals(java.time.LocalTime.of(6, 30), n.time); assertEquals(day, n.date); assertTrue(n.on && !n.repeats); assertTrue(a.getString("text")!!.startsWith("Rings in")); showKlaus(a); shot("61-klaus-wecker"); undoKlaus(a); assertEquals(a0, main { app.store.data.alarms.size })
+        assertNull(door(android.provider.AlarmClock.ACTION_SET_ALARM, b()).getString("id"))
+    }
+
     @Test fun look() {
         seed()
         for (mode in listOf("light", "dark")) {

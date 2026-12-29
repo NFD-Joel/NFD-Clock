@@ -80,6 +80,10 @@ class ClockModel(application: Application) : AndroidViewModel(application) {
             Engine.OPEN_ALARMS, AlarmClock.ACTION_SHOW_ALARMS -> { screen = null; show(Tab.ALARMS) }
             Engine.OPEN_TIMERS, AlarmClock.ACTION_SHOW_TIMERS -> { screen = null; show(Tab.TIMERS) }
             Engine.OPEN_WATCH -> { screen = null; show(Tab.WATCH) }
+            Door.SHOW -> {
+                val what = i.data?.schemeSpecificPart.orEmpty(); screen = null
+                if (what.startsWith("timer:")) show(Tab.TIMERS) else { show(Tab.ALARMS); store.alarm(what.substringAfter(':'))?.let { open(Screen.Edit(it, false)) } }
+            }
             AlarmClock.ACTION_SET_TIMER -> {
                 show(Tab.TIMERS)
                 val s = i.getIntExtra(AlarmClock.EXTRA_LENGTH, 0).coerceIn(0, 99 * 3600)
